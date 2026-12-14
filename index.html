@@ -164,37 +164,44 @@ footer{background:var(--navy);color:#CBD5E1;padding:36px 0 20px}
 
 <div class="float-bar">
   <a href="tel:+79968960665" class="f-pill f-call">📞 Заказать звонок</a>
-  <a href="mailto:profklining43@https://gmail.com" class="f-pill f-mail">✉️ Отправить на E-mail</a>
+  <a href="#calc" onclick="document.getElementById('userPhone').focus()" class="f-pill f-mail">✉️ Оставить заявку</a>
 </div>
 
 <script>
 document.getElementById('calcBox').innerHTML = `
   <h3>Онлайн-расчет стоимости</h3>
   <p>Выберите услугу и укажите площадь (м²) или количество мест</p>
-  <div class="fg"><label>Выберите услугу</label>
-    <select id="type" class="fc" onchange="calc()">
-      <option value="70">Поддерживающая уборка (70 ₽/м²)</option>
-      <option value="110" selected>Генеральная уборка (110 ₽/м²)</option>
-      <option value="140">Уборка после ремонта (140 ₽/м²)</option>
-      <option value="900">Химчистка мебели (900 ₽ / место)</option>
-      <option value="180">Химчистка ковров и ковролина (180 ₽/м²)</option>
-      <option value="450">Мойка окон (450 ₽ / створка)</option>
-      <option value="95">Высотная мойка фасадов (95 ₽/м²)</option>
-    </select>
-  </div>
-  <div class="fg"><label>Площадь (м²) или кол-во мест / створок</label>
-    <input type="number" id="area" class="fc" value="55" min="1" max="5000" oninput="calc()">
-  </div>
-  <div class="fg"><label>Ваш телефон</label>
-    <input type="tel" id="userPhone" class="fc" placeholder="+7 (___) ___-__-__">
-  </div>
-  <div class="p-box"><span>Ориентировочный расчет:</span><strong id="total">6 050 ₽</strong></div>
-  <a href="javascript:void(0)" onclick="sendForm()" class="btn" style="width:100%">Зафиксировать цену</a>
+  <form action="https://formsubmit.co" method="POST" id="orderForm">
+    <input type="hidden" name="_subject" value="Новая заявка с сайта ПрофКлининг (Киров)">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="Расчет_стоимости" id="hiddenTotal" value="6 050 ₽">
+    <div class="fg"><label>Выберите услугу</label>
+      <select name="Услуга" id="type" class="fc" onchange="calc()">
+        <option value="70">Поддерживающая уборка (70 ₽/м²)</option>
+        <option value="110" selected>Генеральная уборка (110 ₽/м²)</option>
+        <option value="140">Уборка после ремонта (140 ₽/м²)</option>
+        <option value="900">Химчистка мебели (900 ₽ / место)</option>
+        <option value="180">Химчистка ковров и ковролина (180 ₽/м²)</option>
+        <option value="450">Мойка окон (450 ₽ / створка)</option>
+        <option value="95">Высотная мойка фасадов (95 ₽/м²)</option>
+      </select>
+    </div>
+    <div class="fg"><label>Площадь (м²) или кол-во мест / створок</label>
+      <input type="number" name="Объем_м2_или_мест" id="area" class="fc" value="55" min="1" max="5000" oninput="calc()">
+    </div>
+    <div class="fg"><label>Ваш телефон</label>
+      <input type="tel" name="Телефон_клиента" id="userPhone" class="fc" placeholder="+7 (___) ___-__-__" required>
+    </div>
+    <div class="p-box"><span>Ориентировочный расчет:</span><strong id="total">6 050 ₽</strong></div>
+    <a href="javascript:void(0)" onclick="sendForm()" class="btn" style="width:100%">Зафиксировать цену</a>
+  </form>
 `;
 function calc(){
   const r=Number(document.getElementById('type').value);
   const a=Number(document.getElementById('area').value)||0;
-  document.getElementById('total').textContent=(r*a).toLocaleString('ru-RU')+' ₽';
+  const res=(r*a).toLocaleString('ru-RU')+' ₽';
+  document.getElementById('total').textContent=res;
+  document.getElementById('hiddenTotal').value=res;
 }
 function pick(val,qty){
   document.getElementById('type').value=val;
@@ -204,27 +211,8 @@ function pick(val,qty){
 function sendForm(){
   const ph=document.getElementById('userPhone').value;
   if(!ph){alert('Пожалуйста, укажите ваш номер телефона');return;}
-  const sel=document.getElementById('type');
-  const srv=sel.options[sel.selectedIndex].text;
-  const qty=document.getElementById('area').value;
-  const sum=document.getElementById('total').textContent;
-
-  fetch('https://formsubmit.co',{
-    method:'POST',
-    headers:{'Content-Type':'application/json','Accept':'application/json'},
-    body:JSON.stringify({
-      Услуга: srv,
-      Объем: qty,
-      Расчет: sum,
-      Телефон: ph
-    })
-  });
-  alert('Заявка отправлена! Расчет: '+sum+'. Технолог по г. Киров перезвонит вам с номера +7 996 896-06-65 в течение 3 минут.');
+  document.getElementById('orderForm').submit();
 }
 </script>
 </body>
 </html>
-
-
-
-																				
