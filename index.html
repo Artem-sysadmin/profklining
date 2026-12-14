@@ -171,7 +171,7 @@ footer{background:var(--navy);color:#CBD5E1;padding:36px 0 20px}
 document.getElementById('calcBox').innerHTML = `
   <h3>Онлайн-расчет стоимости</h3>
   <p>Выберите услугу и укажите площадь (м²) или количество мест</p>
-  <form action="https://formsubmit.co" method="POST" id="orderForm">
+  <form id="orderForm" method="POST">
     <input type="hidden" name="_subject" value="Новая заявка с сайта ПрофКлининг (Киров)">
     <input type="hidden" name="_captcha" value="false">
     <input type="hidden" name="Расчет_стоимости" id="hiddenTotal" value="6 050 ₽">
@@ -211,7 +211,9 @@ function pick(val,qty){
 function sendForm(){
   const ph=document.getElementById('userPhone').value;
   if(!ph){alert('Пожалуйста, укажите ваш номер телефона');return;}
-  document.getElementById('orderForm').submit();
+  const f=document.getElementById('orderForm');
+  f.action='https://formsubmit.co' + 'profklining43@gmail.com';
+  f.submit();
 }
 </script>
 </body>
