@@ -45,8 +45,9 @@ h1{font-size:40px;line-height:1.15;color:var(--navy);margin-bottom:14px}
 .card p{font-size:13px;color:var(--mut);margin-bottom:14px}
 .fg{margin-bottom:12px}
 .fg label{display:block;font-size:12px;font-weight:600;color:var(--navy);margin-bottom:4px}
-.fc{width:100%;padding:10px 12px;border:1px solid var(--brd);border-radius:8px;font-size:14px;background:var(--ice);outline:none}
+.fc{width:100%;padding:10px 12px;border:1px solid var(--brd);border-radius:8px;font-size:14px;background:var(--ice);outline:none;transition:.2s}
 .fc:focus{border-color:var(--blue);background:#fff}
+.fc.err{border-color:#EF4444;background:#FEF2F2}
 .p-box{background:var(--ice);padding:12px 14px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;margin:14px 0;border-left:4px solid var(--blue)}
 .p-box span{font-size:13px;color:var(--mut)}
 .p-box strong{font-size:20px;color:var(--navy)}
@@ -75,6 +76,14 @@ footer{background:var(--navy);color:#CBD5E1;padding:36px 0 20px}
 .f-pill:hover{transform:translateY(-2px)}
 .f-call{background:var(--navy)}
 .f-mail{background:var(--blue)}
+.modal-bg{position:fixed;inset:0;background:rgba(15,41,66,.55);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:1000;padding:20px}
+.modal-bg.open{display:flex}
+.modal-box{background:#fff;border-radius:16px;padding:30px 26px;max-width:400px;width:100%;text-align:center;box-shadow:0 20px 40px rgba(15,41,66,.2);animation:pop .2s ease}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-ico{width:56px;height:56px;border-radius:50%;background:var(--bdg);color:var(--blue);display:inline-flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;margin-bottom:14px}
+.modal-ico.is-err{background:#FEE2E2;color:#DC2626}
+.modal-box h4{font-size:20px;color:var(--navy);margin-bottom:8px}
+.modal-box p{font-size:14px;color:var(--mut);margin-bottom:20px;line-height:1.5}
 @media(max-width:950px){.g-hero,.g3,.g2{grid-template-columns:1fr}.menu{display:none}h1{font-size:30px}}
 </style>
 </head>
@@ -107,9 +116,9 @@ footer{background:var(--navy);color:#CBD5E1;padding:36px 0 20px}
       <h1>Проф клининг</h1>
       <p>Полный спектр клининговых услуг в Кирове: поддерживающая, генеральная и послестроительная уборка квартир, коттеджей и офисов, глубокая химчистка мягкой мебели, матрасов и ковров, а также мойка окон, витрин и высотная мойка фасадов альпинистами.</p>
       <div class="btns">
-        <a href="#clean" class="btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l2.4 7.4L22 12l-7.6 2.6L12 22l-2.4-7.4L2 12l7.6-2.6z"/></svg>Уборка помещений</a>
-        <a href="#chem" class="btn btn-out"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2.2"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 11v5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H6v-2a2 2 0 0 0-4 0Z"/><path d="M4 18v2"/><path d="M20 18v2"/></svg>Химчистка</a>
-        <a href="#windows" class="btn btn-out"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/></svg>Окна и фасады</a>
+        <a href="#clean" class="btn">Уборка помещений</a>
+        <a href="#chem" class="btn btn-out">Химчистка</a>
+        <a href="#windows" class="btn btn-out">Окна и фасады</a>
       </div>
       <div class="metrics">
         <div><strong>4.9 / 5</strong><span>Рейтинг в Кирове</span></div>
@@ -117,37 +126,186 @@ footer{background:var(--navy);color:#CBD5E1;padding:36px 0 20px}
         <div><strong>до 45 мин</strong><span>Выезд бригады</span></div>
       </div>
     </div>
-    <div class="card" id="calcBox"></div>
-  </div>
-</section>
-<section id="clean">
-  <div class="wrap">
-    <div class="s-head"><h2>Уборка квартир и офисов</h2><p>Гипоаллергенная химия Kiehl и техника Karcher. Бесплатный выезд по Кирову.</p></div>
-    <div class="g3">
-      <div class="box"><div><h3>Поддерживающая</h3><div class="cost">от 2 500 ₽</div><ul class="list"><li>Сухая и влажная уборка полов и плинтусов</li><li>Обеспыливание открытых поверхностей</li><li>Мойка и дезинфекция санузлов</li><li>Очистка кухонного фартука и плиты</li><li>Вынос бытового мусора</li></ul></div><a href="#calc" onclick="pick('70',50)" class="btn btn-out" style="width:100%">Рассчитать</a></div>
-      <div class="box top"><div class="tag">Популярно</div><div><h3>Генеральная</h3><div class="cost">от 4 900 ₽</div><ul class="list"><li>Всё из поддерживающей уборки</li><li>Обеспыливание стен, потолков и люстр</li><li>Удаление жира и нагара на кухне</li><li>Паровая чистка межплиточных швов</li><li>Мойка фасадов кухни и техники</li></ul></div><a href="#calc" onclick="pick('110',55)" class="btn" style="width:100%">Рассчитать генеральную</a></div>
-      <div class="box"><div><h3>После ремонта</h3><div class="cost">от 6 500 ₽</div><ul class="list"><li>Сбор строительной пыли промпылесосом</li><li>Удаление следов краски, затирки, грунтовки</li><li>Очистка радиаторов, розеток и вентиляции</li><li>Мойка оконных рам, откосов и стекол</li><li>Финишная полировка зеркал и хрома</li></ul></div><a href="#calc" onclick="pick('140',60)" class="btn btn-out" style="width:100%">Рассчитать</a></div>
+
+    <div class="card">
+      <h3>Онлайн-калькулятор</h3>
+      <p>Рассчитайте точную стоимость и зафиксируйте скидку 10%</p>
+      <form id="calcForm">
+        <input type="hidden" name="access_key" value="1aa8d76f-9c39-4387-828c-0e576c421504">
+        <input type="hidden" name="subject" value="Новая заявка с сайта ПрофКлининг Киров">
+        <input type="hidden" name="Выбранная_услуга" id="hiddenService" value="Генеральная уборка (110 ₽/м²)">
+        <input type="hidden" name="Итоговая_сумма" id="hiddenTotal" value="6 050 ₽">
+        <div class="fg">
+          <label>Выберите услугу</label>
+          <select id="type" class="fc" onchange="calc()">
+            <option value="65">Поддерживающая уборка (65 ₽/м²)</option>
+            <option value="110" selected>Генеральная уборка (110 ₽/м²)</option>
+            <option value="140">Уборка после ремонта (140 ₽/м²)</option>
+            <option value="900">Химчистка мебели (900 ₽ / место)</option>
+            <option value="180">Химчистка ковров и ковролина (180 ₽/м²)</option>
+            <option value="450">Мойка окон (450 ₽ / створка)</option>
+            <option value="85">Мойка фасадов и витрин (85 ₽/м²)</option>
+            <option value="95">Высотная мойка фасадов (95 ₽/м²)</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Площадь (м²) или кол-во мест / створок</label>
+          <input type="number" name="Объем_м2_или_мест" id="area" class="fc" value="55" min="1" max="5000" oninput="calc()">
+        </div>
+        <div class="fg">
+          <label>Ваш телефон</label>
+          <input type="tel" name="Телефон_клиента" id="userPhone" class="fc" placeholder="+7 (___) ___-__-__" maxlength="18" required>
+        </div>
+        <div class="p-box"><span>Ориентировочный расчет:</span><strong id="total">6 050 ₽</strong></div>
+        <a href="javascript:void(0)" id="submitBtn" onclick="sendForm()" class="btn" style="width:100%">Зафиксировать цену</a>
+      </form>
     </div>
   </div>
 </section>
 
+<section id="clean">
+  <div class="wrap">
+    <div class="s-head">
+      <h2>Уборка квартир и офисов</h2>
+      <p>Гипоаллергенная химия Kiehl и техника Karcher. Бесплатный выезд по Кирову.</p>
+    </div>
+    <div class="g3">
+      <div class="box">
+        <div>
+          <h3>Поддерживающая</h3>
+          <div class="cost">от 2 500 ₽</div>
+          <ul class="list">
+            <li>Сухая и влажная уборка полов и плинтусов</li>
+            <li>Обеспыливание открытых поверхностей</li>
+            <li>Мойка и дезинфекция санузлов</li>
+            <li>Очистка кухонного фартука и плиты</li>
+            <li>Вынос бытового мусора</li>
+          </ul>
+        </div>
+        <a href="#calc" onclick="pick(65,50)" class="btn btn-out">Рассчитать</a>
+      </div>
+      <div class="box top">
+        <span class="tag">Популярно</span>
+        <div>
+          <h3>Генеральная</h3>
+          <div class="cost">от 4 900 ₽</div>
+          <ul class="list">
+            <li>Всё из поддерживающей уборки</li>
+            <li>Обеспыливание стен, потолков и люстр</li>
+            <li>Удаление жира и нагара на кухне</li>
+            <li>Паровая чистка межплиточных швов</li>
+            <li>Мойка фасадов кухни и техники</li>
+          </ul>
+        </div>
+        <a href="#calc" onclick="pick(110,55)" class="btn">Рассчитать генеральную</a>
+      </div>
+      <div class="box">
+        <div>
+          <h3>После ремонта</h3>
+          <div class="cost">от 6 500 ₽</div>
+          <ul class="list">
+            <li>Сбор строительной пыли промпылесосом</li>
+            <li>Удаление следов краски, затирки, грунтовки</li>
+            <li>Очистка радиаторов, розеток и вентиляции</li>
+            <li>Мойка оконных рам, откосов и стекол</li>
+            <li>Финишная полировка зеркал и хрома</li>
+          </ul>
+        </div>
+        <a href="#calc" onclick="pick(140,60)" class="btn btn-out">Рассчитать</a>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="bg-ice" id="chem">
   <div class="wrap">
-    <div class="s-head"><h2>Химчистка мебели и ковров</h2><p>Глубокая экстракторная чистка с выездом на дом или в офис. Удаляем пятна и запахи из глубины наполнителя.</p></div>
+    <div class="s-head">
+      <h2>Химчистка мебели и ковров</h2>
+      <p>Глубокая экстракторная чистка с выездом на дом или в офис. Удаляем пятна и запахи из глубины наполнителя.</p>
+    </div>
     <div class="g2">
-      <div class="box"><div><h3>Химчистка мягкой мебели и матрасов</h3><div class="cost">от 900 ₽ / место</div><p class="desc">Диваны, кресла, стулья, пуфы, кухонные уголки и матрасы (велюр, флок, рогожка, шенилл, кожа).</p><div class="sub-t">Что подразумевает технология:</div><ul class="list"><li><b>Тестирование обивки:</b> подбор безопасных pH-составов под тип ткани</li><li><b>Вакуумная чистка:</b> удаление сухой пыли, шерсти и пылевых клещей</li><li><b>Пятновыведение:</b> расщепление пятен от кофе, вина, еды и животных</li><li><b>Экстракторная промывка:</b> вытягивание грязи и химии из поролона</li><li><b>Дезодорация и сушка:</b> устранение запахов, высыхание за 3–5 часов</li></ul></div><a href="#calc" onclick="pick('900',3)" class="btn" style="width:100%">Заказать химчистку мебели</a></div>
-      <div class="box"><div><h3>Химчистка ковров и ковролина</h3><div class="cost">от 180 ₽ / м²</div><p class="desc">Синтетические, шерстяные и вискозные ковры с любым ворсом, а также офисный ковролин.</p><div class="sub-t">Что подразумевает технология:</div><ul class="list"><li><b>Обеспыливание:</b> выбивание песка и абразива из основания ворса</li><li><b>Роторная размывка:</b> поднятие примятого ворса и расщепление грязи</li><li><b>Выведение пятен:</b> удаление жвачки, пластилина и засаленных дорожек</li><li><b>Промывка с ополаскивателем:</b> полное вымывание химии из ворса</li><li><b>Расчесывание ворса:</b> восстановление мягкости и яркости рисунка</li></ul></div><a href="#calc" onclick="pick('180',12)" class="btn" style="width:100%">Рассчитать чистку ковра</a></div>
+      <div class="box">
+        <div>
+          <h3>Химчистка мягкой мебели и матрасов</h3>
+          <div class="cost">от 900 ₽ / место</div>
+          <p class="desc">Диваны, кресла, стулья, пуфы, кухонные уголки и матрасы (велюр, флок, рогожка, шенилл, кожа).</p>
+          <div class="sub-t">Что подразумевает технология:</div>
+          <ul class="list">
+            <li><strong>Тестирование обивки:</strong> подбор безопасных pH-составов под тип ткани</li>
+            <li><strong>Вакуумная чистка:</strong> удаление сухой пыли, шерсти и пылевых клещей</li>
+            <li><strong>Пятновыведение:</strong> расщепление пятен от кофе, вина, еды и животных</li>
+            <li><strong>Экстракторная промывка:</strong> вытягивание грязи и химии из поролона</li>
+            <li><strong>Дезодорация и сушка:</strong> устранение запахов, высыхание за 3–5 часов</li>
+          </ul>
+        </div>
+        <a href="#calc" onclick="pick(900,3)" class="btn">Заказать химчистку мебели</a>
+      </div>
+      <div class="box">
+        <div>
+          <h3>Химчистка ковров и ковролина</h3>
+          <div class="cost">от 180 ₽ / м²</div>
+          <p class="desc">Синтетические, шерстяные и вискозные ковры с любым ворсом, а также офисный ковролин.</p>
+          <div class="sub-t">Что подразумевает технология:</div>
+          <ul class="list">
+            <li><strong>Обеспыливание:</strong> выбивание песка и абразива из основания ворса</li>
+            <li><strong>Роторная размывка:</strong> поднятие примятого ворса и расщепление грязи</li>
+            <li><strong>Выведение пятен:</strong> удаление жвачки, пластилина и засаленных дорожек</li>
+            <li><strong>Промывка с ополаскивателем:</strong> полное вымывание химии из ворса</li>
+            <li><strong>Расчесывание ворса:</strong> восстановление мягкости и яркости рисунка</li>
+          </ul>
+        </div>
+        <a href="#calc" onclick="pick(180,15)" class="btn btn-out">Рассчитать чистку ковра</a>
+      </div>
     </div>
   </div>
 </section>
 
 <section id="windows">
   <div class="wrap">
-    <div class="s-head"><h2>Мойка окон, фасадов и высотная мойка</h2><p>Моем остекление и фасады на любой высоте — от квартир до панорамных витражей ТЦ и бизнес-центров Кирова.</p></div>
+    <div class="s-head">
+      <h2>Мойка окон, фасадов и высотная мойка</h2>
+      <p>Моем остекление и фасады на любой высоте — от квартир до панорамных витражей ТЦ и бизнес-центров Кирова.</p>
+    </div>
     <div class="g3">
-      <div class="box"><div><h3>Мойка окон и балконов</h3><div class="cost">от 450 ₽ / створка</div><ul class="list"><li>Двусторонняя мойка стекол без разводов</li><li>Чистка рам, торцов, откосов и подоконников</li><li>Промывка дренажных каналов и резинок</li><li>Мойка москитных сеток и отливов</li></ul></div><a href="#calc" onclick="pick('450',6)" class="btn btn-out" style="width:100%">Рассчитать окна</a></div>
-      <div class="box"><div><h3>Мойка фасадов и витрин</h3><div class="cost">от 85 ₽ / м²</div><ul class="list"><li>Мойка керамогранита, сэндвич-панелей и сайдинга</li><li>Технология WFP (деионизированная вода до 20 м)</li><li>Удаление атмосферной копоти, пыли и высолов</li><li>Мойка вывесок, витрин и входных групп</li></ul></div><a href="#calc" onclick="pick('85',100)" class="btn btn-out" style="width:100%">Рассчитать фасад</a></div>
-      <div class="box top"><div class="tag">Допуск к высоте</div><div><h3>Высотная мойка (альпинисты)</h3><div class="cost">от 95 ₽ / м²</div><ul class="list"><li>Аттестованные промышленные альпинисты</li><li>Мойка сплошного панорамного остекления</li><li>Очистка труднодоступных эркеров и козырьков</li><li>Работа по договору с ТСЖ и юрлицами</li></ul></div><a href="#calc" onclick="pick('95',150)" class="btn" style="width:100%">Вызвать альпинистов</a></div>
+      <div class="box">
+        <div>
+          <h3>Мойка окон и балконов</h3>
+          <div class="cost">от 450 ₽ / створка</div>
+          <ul class="list">
+            <li>Двусторонняя мойка стекол без разводов</li>
+            <li>Чистка рам, торцов, откосов и подоконников</li>
+            <li>Промывка дренажных каналов и резинок</li>
+            <li>Мойка москитных сеток и отливов</li>
+          </ul>
+        </div>
+        <a href="#calc" onclick="pick(450,6)" class="btn btn-out">Рассчитать окна</a>
+      </div>
+      <div class="box">
+        <div>
+          <h3>Мойка фасадов и витрин</h3>
+          <div class="cost">от 85 ₽ / м²</div>
+          <ul class="list">
+            <li>Мойка керамогранита, сэндвич-панелей и сайдинга</li>
+            <li>Технология WFP (деионизированная вода до 20 м)</li>
+            <li>Удаление атмосферной копоти, пыли и высолов</li>
+            <li>Мойка вывесок, витрин и входных групп</li>
+          </ul>
+        </div>
+        <a href="#calc" onclick="pick(85,100)" class="btn btn-out">Рассчитать фасад</a>
+      </div>
+      <div class="box top">
+        <span class="tag">Допуск к высоте</span>
+        <div>
+          <h3>Высотная мойка (альпинисты)</h3>
+          <div class="cost">от 95 ₽ / м²</div>
+          <ul class="list">
+            <li>Аттестованные промышленные альпинисты</li>
+            <li>Мойка сплошного панорамного остекления</li>
+            <li>Очистка труднодоступных эркеров и козырьков</li>
+            <li>Работа по договору с ТСЖ и юрлицами</li>
+          </ul>
+        </div>
+        <a href="#calc" onclick="pick(95,150)" class="btn">Вызвать альпинистов</a>
+      </div>
     </div>
   </div>
 </section>
@@ -155,8 +313,16 @@ footer{background:var(--navy);color:#CBD5E1;padding:36px 0 20px}
 <footer>
   <div class="wrap">
     <div class="f-grid">
-      <div><strong style="color:#fff;font-size:19px;display:block;margin-bottom:8px">ПрофКлининг — Киров</strong><p style="font-size:13px;max-width:360px">Профессиональный клининг, химчистка мебели и ковров, высотная мойка окон и фасадов в Кирове.</p></div>
-      <div><strong style="color:#fff;display:block;margin-bottom:8px">Контакты в Кирове</strong><p style="font-size:13px">Тел: <a href="tel:+79968960665" style="color:#fff;text-decoration:none">+7 996 896-06-65</a><br>E-mail: <a href="mailto:profklining43@gmail.com" style="color:#fff;text-decoration:none">profklining43@gmail.com</a><br>График работы: ежедневно с 08:00 до 22:00</p></div>
+      <div>
+        <strong style="color:#fff;font-size:17px">ПрофКлининг — Киров</strong>
+        <p style="font-size:13px;margin-top:6px;max-width:360px">Профессиональный клининг, химчистка мебели и ковров, высотная мойка окон и фасадов в Кирове.</p>
+      </div>
+      <div style="font-size:13px">
+        <strong style="color:#fff">Контакты в Кирове</strong>
+        <p style="margin-top:6px">Тел: <a href="tel:+79968960665" style="color:#fff;text-decoration:none">+7 996 896-06-65</a></p>
+        <p>E-mail: profklining43@gmail.com</p>
+        <p>График работы: ежедневно с 08:00 до 22:00</p>
+      </div>
     </div>
     <div class="f-bot">© 2026 Клининговая компания «ПрофКлининг» (г. Киров). Все права защищены.</div>
   </div>
@@ -164,56 +330,113 @@ footer{background:var(--navy);color:#CBD5E1;padding:36px 0 20px}
 
 <div class="float-bar">
   <a href="tel:+79968960665" class="f-pill f-call">📞 Заказать звонок</a>
-  <a href="#calc" onclick="document.getElementById('userPhone').focus()" class="f-pill f-mail">✉️ Оставить заявку</a>
+  <a href="#calc" class="f-pill f-mail">✉ Оставить заявку</a>
+</div>
+
+<div class="modal-bg" id="statusModal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <div class="modal-ico" id="modalIco">✓</div>
+    <h4 id="modalTitle">Заявка принята!</h4>
+    <p id="modalText">Спасибо за обращение! Менеджер свяжется с вами в течение 10 минут для подтверждения расчёта.</p>
+    <button type="button" class="btn" style="width:100%" onclick="closeModal()">Отлично</button>
+  </div>
 </div>
 
 <script>
-document.getElementById('calcBox').innerHTML = `
-  <h3>Онлайн-расчет стоимости</h3>
-  <p>Выберите услугу и укажите площадь (м²) или количество мест</p>
-  <form id="orderForm" method="POST">
-    <input type="hidden" name="_subject" value="Новая заявка с сайта ПрофКлининг (Киров)">
-    <input type="hidden" name="_captcha" value="false">
-    <input type="hidden" name="Расчет_стоимости" id="hiddenTotal" value="6 050 ₽">
-    <div class="fg"><label>Выберите услугу</label>
-      <select name="Услуга" id="type" class="fc" onchange="calc()">
-        <option value="70">Поддерживающая уборка (70 ₽/м²)</option>
-        <option value="110" selected>Генеральная уборка (110 ₽/м²)</option>
-        <option value="140">Уборка после ремонта (140 ₽/м²)</option>
-        <option value="900">Химчистка мебели (900 ₽ / место)</option>
-        <option value="180">Химчистка ковров и ковролина (180 ₽/м²)</option>
-        <option value="450">Мойка окон (450 ₽ / створка)</option>
-        <option value="95">Высотная мойка фасадов (95 ₽/м²)</option>
-      </select>
-    </div>
-    <div class="fg"><label>Площадь (м²) или кол-во мест / створок</label>
-      <input type="number" name="Объем_м2_или_мест" id="area" class="fc" value="55" min="1" max="5000" oninput="calc()">
-    </div>
-    <div class="fg"><label>Ваш телефон</label>
-      <input type="tel" name="Телефон_клиента" id="userPhone" class="fc" placeholder="+7 (___) ___-__-__" required>
-    </div>
-    <div class="p-box"><span>Ориентировочный расчет:</span><strong id="total">6 050 ₽</strong></div>
-    <a href="javascript:void(0)" onclick="sendForm()" class="btn" style="width:100%">Зафиксировать цену</a>
-  </form>
-`;
-function calc(){
-  const r=Number(document.getElementById('type').value);
-  const a=Number(document.getElementById('area').value)||0;
-  const res=(r*a).toLocaleString('ru-RU')+' ₽';
-  document.getElementById('total').textContent=res;
-  document.getElementById('hiddenTotal').value=res;
+const phoneInput = document.getElementById('userPhone');
+
+phoneInput.addEventListener('input', function(e){
+  let nums = this.value.replace(/\D/g, '');
+  if(!nums){
+    this.value = '';
+    return;
+  }
+  if(nums[0] === '8' || nums[0] === '7') nums = '7' + nums.slice(1);
+  else nums = '7' + nums;
+
+  let res = '+7';
+  if(nums.length > 1) res += ' (' + nums.substring(1, 4);
+  if(nums.length >= 4) res += ') ' + nums.substring(4, 7);
+  if(nums.length >= 7) res += '-' + nums.substring(7, 9);
+  if(nums.length >= 9) res += '-' + nums.substring(9, 11);
+  this.value = res;
+  this.classList.remove('err');
+});
+
+phoneInput.addEventListener('focus', function(){
+  if(!this.value) this.value = '+7 (';
+});
+
+phoneInput.addEventListener('blur', function(){
+  if(this.value === '+7 (') this.value = '';
+});
+
+function showModal(title, text, isError){
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalText').textContent = text;
+  const ico = document.getElementById('modalIco');
+  ico.textContent = isError ? '!' : '✓';
+  ico.className = isError ? 'modal-ico is-err' : 'modal-ico';
+  document.getElementById('statusModal').classList.add('open');
 }
-function pick(val,qty){
-  document.getElementById('type').value=val;
-  document.getElementById('area').value=qty;
+
+function closeModal(){
+  document.getElementById('statusModal').classList.remove('open');
+}
+
+function calc(){
+  const sel = document.getElementById('type');
+  const r = Number(sel.value);
+  const a = Number(document.getElementById('area').value) || 0;
+  const res = (r * a).toLocaleString('ru-RU') + ' ₽';
+  document.getElementById('total').textContent = res;
+  document.getElementById('hiddenTotal').value = res;
+  document.getElementById('hiddenService').value = sel.options[sel.selectedIndex].text;
+}
+
+function pick(val, qty){
+  document.getElementById('type').value = val;
+  document.getElementById('area').value = qty;
   calc();
 }
-function sendForm(){
-  const ph=document.getElementById('userPhone').value;
-  if(!ph){alert('Пожалуйста, укажите ваш номер телефона');return;}
-  const f=document.getElementById('orderForm');
-  f.action='https://formsubmit.co' + 'profklining43@gmail.com';
-  f.submit();
+
+async function sendForm(){
+  const digits = phoneInput.value.replace(/\D/g, '');
+  if(digits.length < 11){
+    phoneInput.classList.add('err');
+    phoneInput.focus();
+    showModal('Укажите телефон', 'Введите корректный номер из 11 цифр в формате +7 (999) 000-00-00, чтобы мы могли связаться с вами.', true);
+    return;
+  }
+
+  const btn = document.getElementById('submitBtn');
+  const oldText = btn.textContent;
+  btn.textContent = 'Отправка...';
+  btn.style.pointerEvents = 'none';
+
+  const form = document.getElementById('calcForm');
+  const formData = new FormData(form);
+
+  try {
+    const response = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      body: formData
+    });
+    const data = await response.json();
+
+    if(data.success){
+      showModal('Заявка принята!', 'Мы зафиксировали расчёт и скидку 10%. Менеджер перезвонит вам в течение 10 минут.', false);
+      form.reset();
+      calc();
+    } else {
+      showModal('Не удалось отправить', 'Произошла ошибка сервера. Пожалуйста, позвоните нам напрямую: +7 996 896-06-65.', true);
+    }
+  } catch (err) {
+    showModal('Ошибка сети', 'Проверьте подключение к интернету и попробуйте отправить заявку ещё раз.', true);
+  } finally {
+    btn.textContent = oldText;
+    btn.style.pointerEvents = 'auto';
+  }
 }
 </script>
 </body>
